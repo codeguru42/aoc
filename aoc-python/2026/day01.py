@@ -11,7 +11,7 @@ def parse(data):
 
 def part1(lines):
     counts = collections.Counter(int(n) for n in lines)
-    return math.prod(n for _, n in counts.most_common(3))
+    return math.prod(n for n, _ in counts.most_common(3))
 
 
 def part2(lines):
