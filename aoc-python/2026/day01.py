@@ -15,7 +15,8 @@ def part1(lines):
 
 
 def part2(lines):
-    pass
+    counts = collections.Counter(int(n) for n in lines)
+    return math.prod(n for n, _ in counts.most_common()[-3:])
 
 
 def main():
