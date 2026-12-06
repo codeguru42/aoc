@@ -2,13 +2,28 @@ import timeit
 
 from aocd import get_data
 
+from aoc import sliding_window
+
+rainbow = 'roygbv'
+rainbow_index = {
+    color: rainbow.index(color)
+    for color in rainbow
+}
+
 
 def parse(data):
-    return data.splitlines()
+    return data.strip()
 
 
 def part1(lines):
-    pass
+    count = 0
+    for a, b in sliding_window(lines, 2):
+        dist = rainbow_index[b] - rainbow_index[a]
+        if dist > 0:
+            count += dist
+        else:
+            count += dist + 6
+    return count
 
 
 def part2(lines):
@@ -17,7 +32,6 @@ def part2(lines):
 
 def main():
     data = get_data(year=2026, day=2)
-    print(data)
     parsed = parse(data)
     print("Part 1:", timeit.timeit(lambda: print(part1(parsed)), number=1))
     print("Part 2:", timeit.timeit(lambda: print(part2(parsed)), number=1))
