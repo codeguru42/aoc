@@ -1,14 +1,20 @@
 import timeit
 
+import pytest
 from aocd import get_data
 
 from aoc import sliding_window
 
-rainbow = 'roygbv'
-rainbow_index = {
-    color: rainbow.index(color)
-    for color in rainbow
-}
+
+@pytest.mark.parametrize(
+    "steps, expected", (("obbvb", 16), ("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35))
+)
+def test_part1(steps, expected):
+    assert part1(steps) == expected
+
+
+rainbow = "roygbv"
+rainbow_index = {color: rainbow.index(color) for color in rainbow}
 
 
 def parse(data):
