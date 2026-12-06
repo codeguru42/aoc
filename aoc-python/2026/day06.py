@@ -51,6 +51,8 @@ def make_transform(target, source):
     if det == 0:
         raise ValueError("Source points must not be collinear")
 
+    # This is an affine transformation
+    # [u, v] = [x, y, 1] @ M
     def transform(point):
         x, y = point
         dx, dy = x - x1, y - y1
