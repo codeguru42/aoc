@@ -31,7 +31,6 @@ def manhattan_distance(coord1, coord2):
 
 def part1(G):
     corners = get_corners(G)
-    print(f'{corners=}')
     distances = set(nx.single_source_shortest_path_length(G, corners[0]).items())
     for corner in corners:
         distances = distances.intersection(nx.single_source_shortest_path_length(G, corner).items())
@@ -96,7 +95,6 @@ def main():
     data = get_data(year=2026, day=6)
     parsed = list(parse(data))
     G = make_network(parsed)
-    print(G)
     print("Part 1:", timeit.timeit(lambda: print(part1(G)), number=1))
     print("Part 2:", timeit.timeit(lambda: print(part2(G)), number=1))
 
