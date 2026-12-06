@@ -23,7 +23,7 @@ def parse(data):
 
 def part1(lines):
     count = 0
-    for a, b in sliding_window(lines, 2):
+    for a, b in sliding_window('r' + lines, 2):
         dist = rainbow_index[b] - rainbow_index[a]
         if dist > 0:
             count += dist
