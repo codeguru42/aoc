@@ -1,8 +1,6 @@
 import timeit
 
 import networkx as nx
-import matplotlib.pyplot as plt
-
 from aocd import get_data
 
 
@@ -30,9 +28,21 @@ def part1(G):
     return list(distances)[0][0]
 
 
-def part2(G):
-    pass
+def manhattan_distance(coord1, coord2):
+    return abs(coord1[0] - coord2[0]) + abs(coord1[1] - coord2[1])
 
+
+def part2(G):
+    coords = ((47,30), (29,59), (56,35))
+    distance = nx.shortest_path_length(G, source='1', target='2')
+    print(distance)
+    print(manhattan_distance(coords[0], coords[1]))
+    distance = nx.shortest_path_length(G, source='1', target='3')
+    print(distance)
+    print(manhattan_distance(coords[0], coords[2]))
+    distance = nx.shortest_path_length(G, source='2', target='3')
+    print(distance)
+    print(manhattan_distance(coords[1], coords[2]))
 
 def main():
     data = get_data(year=2026, day=6)
